@@ -2,6 +2,10 @@
 
 Landing page aplikasi pemesanan tiket online berbasis **CodeIgniter 4**, **Bootstrap 5**, dan font **Inter**.
 
+## Tampilan Landing Page
+
+<img width="1208" height="5736" alt="TIKETIN" src="https://github.com/user-attachments/assets/9e073207-6164-4418-a120-7e99c21ed2db" />
+
 ## Fitur
 
 - Navbar dan footer
@@ -10,8 +14,6 @@ Landing page aplikasi pemesanan tiket online berbasis **CodeIgniter 4**, **Boots
 - Event Populer dan Event Terbaru
 - Cara memesan tiket
 - Ajakan untuk penyelenggara (CTA)
-
-> Data acara masih **dummy** di `HomeController`, belum terhubung ke database.
 
 ## Kebutuhan
 
