@@ -1,61 +1,56 @@
-# CodeIgniter 4 Framework
+# TIKETIN - Landing Page
 
-## What is CodeIgniter?
+Landing page aplikasi pemesanan tiket online berbasis **CodeIgniter 4**, **Bootstrap 5**, dan font **Inter**.
 
-CodeIgniter is a PHP full-stack web framework that is light, fast, flexible and secure.
-More information can be found at the [official site](https://codeigniter.com).
+## Fitur
 
-This repository holds the distributable version of the framework.
-It has been built from the
-[development repository](https://github.com/codeigniter4/CodeIgniter4).
+- Navbar dan footer
+- Hero dengan kotak pencarian acara
+- Kategori acara
+- Event Populer dan Event Terbaru
+- Cara memesan tiket
+- Ajakan untuk penyelenggara (CTA)
 
-More information about the plans for version 4 can be found in [CodeIgniter 4](https://forum.codeigniter.com/forumdisplay.php?fid=28) on the forums.
+> Data acara masih **dummy** di `HomeController`, belum terhubung ke database.
 
-You can read the [user guide](https://codeigniter.com/user_guide/)
-corresponding to the latest version of the framework.
+## Kebutuhan
 
-## Important Change with index.php
+- PHP 8.2+
+- Laragon / XAMPP (Apache)
+- CodeIgniter 4 (Appstarter)
+- Koneksi internet (Bootstrap, ikon, dan font dimuat dari CDN)
 
-`index.php` is no longer in the root of the project! It has been moved inside the *public* folder,
-for better security and separation of components.
+## Instalasi
 
-This means that you should configure your web server to "point" to your project's *public* folder, and
-not to the project root. A better practice would be to configure a virtual host to point there. A poor practice would be to point your web server to the project root and expect to enter *public/...*, as the rest of your logic and the
-framework are exposed.
+1. Letakkan project CI4 di `C:\laragon\www\tiketin`.
+2. Salin file `env` menjadi `.env`, lalu atur:
+   ```ini
+   CI_ENVIRONMENT = development
+   app.baseURL = 'http://localhost/tiketin/public/'
+   ```
+3. Start Apache di Laragon.
+4. Buka `http://localhost/tiketin/public/`.
 
-**Please** read the user guide for a better explanation of how CI4 works!
+## Struktur File
 
-## Repository Management
+```
+app/
+├── Config/Routes.php
+├── Controllers/HomeController.php
+└── Views/
+    ├── layouts/main.php
+    ├── home/index.php
+    └── partials/event_card.php
+public/assets/css/style.css
+```
 
-We use GitHub issues, in our main repository, to track **BUGS** and to track approved **DEVELOPMENT** work packages.
-We use our [forum](http://forum.codeigniter.com) to provide SUPPORT and to discuss
-FEATURE REQUESTS.
+## Catatan
 
-This repository is a "distribution" one, built by our release preparation script.
-Problems with it can be raised on our forum, or as issues in the main repository.
+- Link Masuk, Daftar, Acara, dan Pesan akan 404 karena halamannya belum dibuat.
+- Saat deploy ke server, ubah `CI_ENVIRONMENT` menjadi `production`.
 
-## Contributing
+## Langkah Selanjutnya
 
-We welcome contributions from the community.
-
-Please read the [*Contributing to CodeIgniter*](https://github.com/codeigniter4/CodeIgniter4/blob/develop/CONTRIBUTING.md) section in the development repository.
-
-## Server Requirements
-
-PHP version 8.2 or higher is required, with the following extensions installed:
-
-- [intl](http://php.net/manual/en/intl.requirements.php)
-- [mbstring](http://php.net/manual/en/mbstring.installation.php)
-
-> [!WARNING]
-> - The end of life date for PHP 7.4 was November 28, 2022.
-> - The end of life date for PHP 8.0 was November 26, 2023.
-> - The end of life date for PHP 8.1 was December 31, 2025.
-> - If you are still using below PHP 8.2, you should upgrade immediately.
-> - The end of life date for PHP 8.2 will be December 31, 2026.
-
-Additionally, make sure that the following extensions are enabled in your PHP:
-
-- json (enabled by default - don't turn it off)
-- [mysqlnd](http://php.net/manual/en/mysqlnd.install.php) if you plan to use MySQL
-- [libcurl](http://php.net/manual/en/curl.requirements.php) if you plan to use the HTTP\CURLRequest library
+1. Login dan Register
+2. Daftar Acara dan Detail Acara
+3. Ganti data dummy dengan `EventModel`
