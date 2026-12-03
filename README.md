@@ -45,14 +45,3 @@ app/
     └── partials/event_card.php
 public/assets/css/style.css
 ```
-
-## Catatan
-
-- Link Masuk, Daftar, Acara, dan Pesan akan 404 karena halamannya belum dibuat.
-- Saat deploy ke server, ubah `CI_ENVIRONMENT` menjadi `production`.
-
-## Langkah Selanjutnya
-
-1. Login dan Register
-2. Daftar Acara dan Detail Acara
-3. Ganti data dummy dengan `EventModel`
