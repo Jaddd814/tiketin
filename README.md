@@ -1,47 +1,43 @@
-# TIKETIN - Landing Page
+# TIKETIN - Aplikasi Pemesanan Tiket Online
 
-Landing page aplikasi pemesanan tiket online berbasis **CodeIgniter 4**, **Bootstrap 5**, dan font **Inter**.
+Aplikasi web pemesanan tiket berbasis **CodeIgniter 4**, **MySQL**, dan **Bootstrap 5**.
+Final Project Web Framework (PBL).
 
-## Tampilan Landing Page
+## Fitur Wajib
 
-<img width="1208" height="5736" alt="TIKETIN" src="https://github.com/user-attachments/assets/9e073207-6164-4418-a120-7e99c21ed2db" />
+| Fitur | Implementasi |
+|---|---|
+| Authentication | Register, login, logout (password di-hash, session diregenerasi saat login) |
+| CRUD (min. 2 modul) | **Acara** dan **Kategori Acara** (admin), **Pesanan** (customer: buat & batalkan) |
+| Multi role | **Admin** dan **Customer** (filter `role` pada route) |
+| Laporan PDF | Laporan penjualan tiket per periode/acara (Dompdf) |
+| Dashboard statistik | Kartu ringkasan + grafik Chart.js (admin), ringkasan pesanan (customer) |
+| Pencarian & filter | Acara (kata kunci, kategori, urutan), transaksi, laporan |
+| Responsif | Bootstrap 5, sidebar admin berupa offcanvas di mobile |
+| Validasi input | Validasi sisi server dengan pesan Bahasa Indonesia |
 
-## Fitur
+## Fitur Tambahan
 
-- Navbar dan footer
-- Hero dengan kotak pencarian acara
-- Kategori acara
-- Event Populer dan Event Terbaru
-- Cara memesan tiket
-- Ajakan untuk penyelenggara (CTA)
+- Pemesanan tiket dengan **stok atomik** (database transaction + row lock, anti overselling)
+- Batas bayar 15 menit; pesanan kedaluwarsa otomatis mengembalikan stok
+- E-ticket dengan QR Code (dapat dicetak / disimpan PDF dari browser)
+- Proteksi CSRF, escaping output (XSS), query terparameter (SQL Injection), validasi upload gambar
+- Pembayaran **simulasi** (belum terhubung payment gateway)
 
-## Kebutuhan
+## Akun Demo
 
-- PHP 8.2+
-- Laragon / XAMPP (Apache)
-- CodeIgniter 4 (Appstarter)
-- Koneksi internet (Bootstrap, ikon, dan font dimuat dari CDN)
+| Role | Email | Password |
+|---|---|---|
+| Admin | admin@tiketin.test | admin123 |
+| Customer | user@tiketin.test | user123 |
 
-## Instalasi
+> Ganti password akun demo sebelum aplikasi dipublikasikan.
 
-1. Letakkan project CI4 di `C:\laragon\www\tiketin`.
-2. Salin file `env` menjadi `.env`, lalu atur:
-   ```ini
-   CI_ENVIRONMENT = development
-   app.baseURL = 'http://localhost/tiketin/public/'
-   ```
-3. Start Apache di Laragon.
-4. Buka `http://localhost/tiketin/public/`.
+## Menjalankan Lokal
 
-## Struktur File
+1. Import `database/tiketin.sql` ke MySQL.
+2. Salin `.env.example` menjadi `.env`, sesuaikan `app.baseURL` dan kredensial database.
+3. Pasang dependensi: `composer install` (atau `composer require dompdf/dompdf` pada instalasi baru).
+4. Jalankan: `php spark serve` lalu buka http://localhost:8080
 
-```
-app/
-├── Config/Routes.php
-├── Controllers/HomeController.php
-└── Views/
-    ├── layouts/main.php
-    ├── home/index.php
-    └── partials/event_card.php
-public/assets/css/style.css
-```
+Panduan lengkap (instalasi dan deploy) ada di `PANDUAN.md`.

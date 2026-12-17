@@ -1,0 +1,24 @@
+# Rahasia & konfigurasi lokal -- JANGAN di-commit
+.env
+
+# Dependensi (dipasang ulang dengan: composer install)
+vendor/
+
+# File sementara aplikasi
+writable/cache/*
+writable/logs/*
+writable/session/*
+writable/uploads/*
+writable/debugbar/*
+!writable/**/index.html
+!writable/**/.htaccess
+
+# Upload pengguna
+public/uploads/posters/*
+!public/uploads/posters/.gitkeep
+
+# Editor / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

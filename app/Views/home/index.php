@@ -11,7 +11,6 @@
                 <h1 class="hero-title">Temukan Acara Favoritmu,<br>Pesan Tiketnya <span class="text-accent">Sekarang</span></h1>
                 <p class="hero-sub">Seminar, konser, festival, hingga kegiatan komunitas. Pesan tiket online, bayar mudah, dan dapatkan e-ticket dengan QR Code dalam hitungan menit.</p>
 
-                <!-- Pencarian -->
                 <form action="<?= base_url('events') ?>" method="get" class="search-box">
                     <div class="row g-2">
                         <div class="col-md-6">
@@ -24,7 +23,7 @@
                             <select name="category" class="form-select">
                                 <option value="">Semua Kategori</option>
                                 <?php foreach ($categories as $cat): ?>
-                                    <option value="<?= esc($cat['name']) ?>"><?= esc($cat['name']) ?></option>
+                                    <option value="<?= $cat['id'] ?>"><?= esc($cat['category_name']) ?></option>
                                 <?php endforeach; ?>
                             </select>
                         </div>
@@ -35,9 +34,9 @@
                 </form>
 
                 <div class="hero-stats">
-                    <div><strong>500+</strong><span>Acara</span></div>
-                    <div><strong>25rb+</strong><span>Tiket Terjual</span></div>
-                    <div><strong>99%</strong><span>Uptime</span></div>
+                    <div><strong><?= $stat['events'] ?></strong><span>Acara</span></div>
+                    <div><strong><?= $stat['tickets'] ?></strong><span>Tiket Terjual</span></div>
+                    <div><strong><?= $stat['users'] ?></strong><span>Pengguna</span></div>
                 </div>
             </div>
 
@@ -51,7 +50,7 @@
                     <div class="ht-divider"></div>
                     <div class="ht-bottom">
                         <i class="bi bi-qr-code"></i>
-                        <small>Scan QR di pintu masuk</small>
+                        <small>Tunjukkan QR di pintu masuk</small>
                     </div>
                 </div>
             </div>
@@ -69,9 +68,9 @@
         <div class="row g-3 justify-content-center">
             <?php foreach ($categories as $cat): ?>
                 <div class="col-6 col-md-4 col-lg-2">
-                    <a href="<?= base_url('events?category=' . urlencode($cat['name'])) ?>" class="cat-card">
-                        <i class="bi <?= esc($cat['icon']) ?>"></i>
-                        <span><?= esc($cat['name']) ?></span>
+                    <a href="<?= base_url('events?category=' . $cat['id']) ?>" class="cat-card">
+                        <i class="bi <?= esc($cat['icon'], 'attr') ?>"></i>
+                        <span><?= esc($cat['category_name']) ?></span>
                     </a>
                 </div>
             <?php endforeach; ?>
@@ -83,16 +82,14 @@
 <section class="section bg-white">
     <div class="container">
         <div class="section-head d-flex justify-content-between align-items-end flex-wrap gap-2">
-            <div>
-                <h2>Event Populer</h2>
-                <p class="mb-0">Acara yang paling banyak diminati</p>
-            </div>
+            <div><h2>Event Populer</h2><p class="mb-0">Acara yang paling banyak diminati</p></div>
             <a href="<?= base_url('events') ?>" class="link-more">Lihat semua <i class="bi bi-arrow-right"></i></a>
         </div>
         <div class="row g-4">
             <?php foreach ($popularEvents as $event): ?>
                 <?= view('partials/event_card', ['event' => $event]) ?>
             <?php endforeach; ?>
+            <?php if (! $popularEvents): ?><p class="text-muted">Belum ada acara.</p><?php endif; ?>
         </div>
     </div>
 </section>
@@ -101,10 +98,7 @@
 <section class="section">
     <div class="container">
         <div class="section-head d-flex justify-content-between align-items-end flex-wrap gap-2">
-            <div>
-                <h2>Event Terbaru</h2>
-                <p class="mb-0">Baru dipublikasikan, amankan tiketmu lebih awal</p>
-            </div>
+            <div><h2>Event Terbaru</h2><p class="mb-0">Baru dipublikasikan, amankan tiketmu lebih awal</p></div>
             <a href="<?= base_url('events') ?>" class="link-more">Lihat semua <i class="bi bi-arrow-right"></i></a>
         </div>
         <div class="row g-4">
@@ -126,9 +120,9 @@
             <?php
             $steps = [
                 ['bi-search', 'Cari Acara', 'Temukan acara yang kamu inginkan lewat pencarian dan kategori.'],
-                ['bi-ticket-perforated', 'Pilih Tiket', 'Tentukan kategori tiket dan jumlah, lalu isi data pemesan.'],
+                ['bi-ticket-perforated', 'Pilih Tiket', 'Tentukan jumlah tiket, lalu buat pesanan.'],
                 ['bi-credit-card', 'Bayar', 'Selesaikan pembayaran sebelum batas waktu yang ditentukan.'],
-                ['bi-qr-code-scan', 'Dapatkan E-Ticket', 'Tiket dengan QR Code langsung terbit setelah pembayaran terverifikasi.'],
+                ['bi-qr-code-scan', 'Dapatkan E-Ticket', 'Tiket dengan QR Code langsung terbit setelah pembayaran.'],
             ];
             foreach ($steps as $i => $s): ?>
                 <div class="col-sm-6 col-lg-3">
@@ -148,9 +142,9 @@
 <section class="section">
     <div class="container">
         <div class="cta-box text-center">
-            <h2>Punya Acara? Kelola Bersama TIKETIN</h2>
-            <p>Atur acara, kategori tiket, kuota, hingga laporan penjualan dalam satu dashboard.</p>
-            <a href="<?= base_url('register') ?>" class="btn btn-accent btn-lg px-4 fw-semibold">Mulai Sekarang</a>
+            <h2>Siap Mencari Acara Seru?</h2>
+            <p>Daftar gratis dan pesan tiket pertamamu hari ini.</p>
+            <a href="<?= base_url('register') ?>" class="btn btn-accent btn-lg px-4 fw-semibold">Daftar Sekarang</a>
         </div>
     </div>
 </section>

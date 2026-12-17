@@ -14,7 +14,6 @@
 </head>
 <body>
 
-<!-- NAVBAR -->
 <nav class="navbar navbar-expand-lg navbar-tiketin sticky-top">
     <div class="container">
         <a class="navbar-brand fw-bold" href="<?= base_url() ?>">
@@ -25,28 +24,44 @@
         </button>
         <div class="collapse navbar-collapse" id="navMenu">
             <ul class="navbar-nav mx-auto">
-                <li class="nav-item"><a class="nav-link active" href="<?= base_url() ?>">Beranda</a></li>
+                <li class="nav-item"><a class="nav-link" href="<?= base_url() ?>">Beranda</a></li>
                 <li class="nav-item"><a class="nav-link" href="<?= base_url('events') ?>">Acara</a></li>
-                <li class="nav-item"><a class="nav-link" href="#cara-kerja">Cara Kerja</a></li>
+                <?php if (session('role') === 'customer'): ?>
+                    <li class="nav-item"><a class="nav-link" href="<?= base_url('customer/dashboard') ?>">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="<?= base_url('customer/bookings') ?>">Pesanan Saya</a></li>
+                <?php elseif (session('role') === 'admin'): ?>
+                    <li class="nav-item"><a class="nav-link" href="<?= base_url('admin/dashboard') ?>">Panel Admin</a></li>
+                <?php else: ?>
+                    <li class="nav-item"><a class="nav-link" href="<?= base_url('/#cara-kerja') ?>">Cara Kerja</a></li>
+                <?php endif; ?>
             </ul>
-            <div class="d-flex gap-2">
-                <a href="<?= base_url('login') ?>" class="btn btn-outline-light btn-sm px-3">Masuk</a>
-                <a href="<?= base_url('register') ?>" class="btn btn-accent btn-sm px-3">Daftar</a>
+            <div class="d-flex gap-2 align-items-center">
+                <?php if (session('logged_in')): ?>
+                    <span class="text-white small me-1"><i class="bi bi-person-circle me-1"></i><?= esc(session('name')) ?></span>
+                    <form action="<?= base_url('logout') ?>" method="post" class="m-0">
+                        <?= csrf_field() ?>
+                        <button class="btn btn-outline-light btn-sm px-3">Keluar</button>
+                    </form>
+                <?php else: ?>
+                    <a href="<?= base_url('login') ?>" class="btn btn-outline-light btn-sm px-3">Masuk</a>
+                    <a href="<?= base_url('register') ?>" class="btn btn-accent btn-sm px-3">Daftar</a>
+                <?php endif; ?>
             </div>
         </div>
     </div>
 </nav>
 
+<?php if (session('success') || session('error') || session('errors')): ?>
+    <div class="container mt-3"><?= view('partials/flash') ?></div>
+<?php endif; ?>
+
 <?= $this->renderSection('content') ?>
 
-<!-- FOOTER -->
 <footer class="footer-tiketin">
     <div class="container">
         <div class="row gy-4">
             <div class="col-lg-5">
-                <h5 class="fw-bold text-white">
-                    <i class="bi bi-ticket-perforated-fill text-accent me-1"></i>TIKETIN
-                </h5>
+                <h5 class="fw-bold text-white"><i class="bi bi-ticket-perforated-fill text-accent me-1"></i>TIKETIN</h5>
                 <p class="mb-0">Platform pemesanan dan pengelolaan tiket digital yang mudah, aman, transparan, dan efisien.</p>
             </div>
             <div class="col-6 col-lg-3">
@@ -71,5 +86,6 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<?= $this->renderSection('scripts') ?>
 </body>
 </html>
