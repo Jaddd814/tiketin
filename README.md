@@ -30,14 +30,3 @@ Final Project Web Framework (PBL).
 |---|---|---|
 | Admin | admin@tiketin.test | admin123 |
 | Customer | user@tiketin.test | user123 |
-
-> Ganti password akun demo sebelum aplikasi dipublikasikan.
-
-## Menjalankan Lokal
-
-1. Import `database/tiketin.sql` ke MySQL.
-2. Salin `.env.example` menjadi `.env`, sesuaikan `app.baseURL` dan kredensial database.
-3. Pasang dependensi: `composer install` (atau `composer require dompdf/dompdf` pada instalasi baru).
-4. Jalankan: `php spark serve` lalu buka http://localhost:8080
-
-Panduan lengkap (instalasi dan deploy) ada di `PANDUAN.md`.
